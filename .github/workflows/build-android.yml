@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_SDK_ROOT: ""
+      ANDROID_HOME: ""
+      ANDROID_NDK_ROOT: ""
     steps:
       - uses: actions/checkout@v4
 
@@ -18,19 +22,11 @@ jobs:
 
       - name: Install Buildozer
         run: |
-          pip3 install --upgrade buildozer cython virtualenv
-
-      - name: Cache Buildozer
-        uses: actions/cache@v4
-        with:
-          path: ~/.buildozer
-          key: ${{ runner.os }}-buildozer-${{ hashFiles('buildozer.spec') }}
-          restore-keys: |
-            ${{ runner.os }}-buildozer
+          pip3 install buildozer==1.5.0 "cython<3" virtualenv
 
       - name: Build APK
         run: |
-          yes | buildozer android debug
+          printf 'y\n' | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

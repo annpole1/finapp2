@@ -1,7 +1,7 @@
 [app]
 
 # (str) Title of your application
-title = FinApp
+title = Финкомпас
 
 # (str) Package name
 package.name = finapp
