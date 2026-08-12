@@ -22,7 +22,7 @@ version = 0.1.0
 # version.filename = VERSION
 
 # (list) Application requirements
-requirements = python3,kivy==2.3.1,kivymd==1.2.0,requests
+requirements = python3,kivy==2.3.1,kivymd==1.2.0,requests,pygments
 
 # (str) Custom source folders for requirements
 # source.include_patterns =
